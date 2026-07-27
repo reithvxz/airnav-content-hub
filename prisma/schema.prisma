@@ -1,0 +1,170 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  viewer
+  ketua
+  sekretaris
+  employee
+}
+
+enum SubmissionStatus {
+  PENDING_SEKRE
+  PENDING_KETUA
+  REJECTED
+  PUBLISHED
+}
+
+enum ContentCategory {
+  DAILY_NEWS
+  UCAPAN
+  AVIQU
+  NAVIMAN
+  KEGIATAN_EKSTERNAL
+  LAINNYA
+}
+
+enum ContributionCategory {
+  DIRECTOR
+  VIDEOGRAPHER
+  EDITOR
+  PERWAKILAN
+  DESIGN_TEMPLATE
+  DESIGN_GAMBAR
+}
+
+enum MediaType {
+  image
+  video
+}
+
+enum TimelineStatus {
+  PLANNED
+  IN_PROGRESS
+  DONE
+}
+
+enum NotificationType {
+  NEW_SUBMISSION
+  FORWARDED
+  REJECTED
+  PUBLISHED
+  POINTS_AWARDED
+}
+
+model User {
+  id               String       @id @default(uuid())
+  nik              String       @unique
+  name             String
+  jabatan          String
+  jabatan_tim      String
+  role             Role
+  password_hash    String
+  is_active        Boolean      @default(true)
+  created_at       DateTime     @default(now())
+
+  submissions      Submission[] @relation("SubmittedBy")
+  reviewed         Submission[] @relation("ReviewedBy")
+  approved         Submission[] @relation("ApprovedBy")
+  
+  contributions    Contribution[]
+  point_transactions PointTransaction[]
+  notifications    Notification[]
+  timeline_items   TimelineItem[]
+}
+
+model Submission {
+  id               String       @id @default(uuid())
+  title            String
+  category         ContentCategory
+  description      String       @db.Text
+  status           SubmissionStatus @default(PENDING_SEKRE)
+  caption          String?      @db.Text
+  rejection_reason String?      @db.Text
+  rejected_by_role Role?
+  
+  submitted_by     String
+  submitter        User         @relation("SubmittedBy", fields: [submitted_by], references: [id])
+  
+  reviewed_by      String?
+  reviewer         User?        @relation("ReviewedBy", fields: [reviewed_by], references: [id])
+  
+  approved_by      String?
+  approver         User?        @relation("ApprovedBy", fields: [approved_by], references: [id])
+  
+  ig_post_id       String?
+  
+  created_at       DateTime     @default(now())
+  updated_at       DateTime     @updatedAt
+  published_at     DateTime?
+
+  media            SubmissionMedia[]
+  contributions    Contribution[]
+  point_transactions PointTransaction[]
+  timeline_items   TimelineItem[]
+}
+
+model SubmissionMedia {
+  id               String       @id @default(uuid())
+  submission_id    String
+  submission       Submission   @relation(fields: [submission_id], references: [id], onDelete: Cascade)
+  file_url         String
+  file_type        MediaType
+  sort_order       Int
+}
+
+model Contribution {
+  id               String       @id @default(uuid())
+  submission_id    String
+  submission       Submission   @relation(fields: [submission_id], references: [id], onDelete: Cascade)
+  category         ContributionCategory
+  user_id          String
+  user             User         @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  points           Int
+}
+
+model PointTransaction {
+  id               String       @id @default(uuid())
+  user_id          String
+  user             User         @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  submission_id    String
+  submission       Submission   @relation(fields: [submission_id], references: [id], onDelete: Cascade)
+  category         String
+  points           Int
+  created_at       DateTime     @default(now())
+}
+
+model Notification {
+  id               String       @id @default(uuid())
+  user_id          String
+  user             User         @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  type             NotificationType
+  message          String
+  submission_id    String?
+  is_read          Boolean      @default(false)
+  created_at       DateTime     @default(now())
+}
+
+model TimelineItem {
+  id               String       @id @default(uuid())
+  title            String
+  scheduled_date   DateTime     @db.Date
+  category         String?
+  status           TimelineStatus @default(PLANNED)
+  notes            String?      @db.Text
+  
+  submission_id    String?
+  submission       Submission?  @relation(fields: [submission_id], references: [id], onDelete: SetNull)
+  
+  created_by       String
+  creator          User         @relation(fields: [created_by], references: [id])
+  
+  created_at       DateTime     @default(now())
+  updated_at       DateTime     @updatedAt
+}
