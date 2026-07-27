@@ -7,7 +7,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { toast } from 'sonner';
 import { format } from 'date-fns';
-import { CheckCircle2, XCircle, Camera } from 'lucide-react';
+import { CheckCircle, XCircle, Camera } from 'lucide-react';
 
 export default function ApprovalQueuePage() {
   const [submissions, setSubmissions] = useState<any[]>([]);
@@ -151,7 +151,7 @@ export default function ApprovalQueuePage() {
                       onClick={() => handleAction(sub.id, 'approve')}
                       disabled={loading}
                     >
-                      <CheckCircle2 className="w-4 h-4 mr-2" /> Approve & Publish
+                      <CheckCircle className="w-4 h-4 mr-2" /> Approve & Publish
                     </Button>
                   </div>
                 </div>

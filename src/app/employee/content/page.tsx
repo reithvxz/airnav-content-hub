@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { Plus, Clock, CheckCircle2, XCircle, Send } from 'lucide-react';
+import { Plus, Clock, CheckCircle, XCircle, Send } from 'lucide-react';
 import { format } from 'date-fns';
 
 export default function MyContentPage() {
@@ -26,7 +26,7 @@ export default function MyContentPage() {
       case 'REJECTED':
         return <Badge className="bg-red-100 text-red-800 hover:bg-red-200 border-0"><XCircle className="w-3 h-3 mr-1"/> Rejected</Badge>;
       case 'PUBLISHED':
-        return <Badge className="bg-green-100 text-green-800 hover:bg-green-200 border-0"><CheckCircle2 className="w-3 h-3 mr-1"/> Published</Badge>;
+        return <Badge className="bg-green-100 text-green-800 hover:bg-green-200 border-0"><CheckCircle className="w-3 h-3 mr-1"/> Published</Badge>;
       default:
         return <Badge>{status}</Badge>;
     }

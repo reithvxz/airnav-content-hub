@@ -11,7 +11,13 @@ export default function MyPointsPage() {
   useEffect(() => {
     fetch('/api/stats')
       .then(r => r.json())
-      .then(d => setData(d));
+      .then(d => {
+        if (d.error) {
+          setData({ totalPoints: 0, pointTransactions: [] });
+        } else {
+          setData(d);
+        }
+      });
   }, []);
 
   return (
@@ -41,7 +47,7 @@ export default function MyPointsPage() {
           <CardTitle>Riwayat Perolehan Poin</CardTitle>
         </CardHeader>
         <CardContent>
-          {data.pointTransactions.length === 0 ? (
+          {(data.pointTransactions || []).length === 0 ? (
             <div className="text-center py-8 text-gray-500 text-sm">
               No points earned yet. Start contributing to earn points!
             </div>
@@ -57,7 +63,7 @@ export default function MyPointsPage() {
                   </tr>
                 </thead>
                 <tbody>
-                  {data.pointTransactions.map((tx: any) => (
+                  {(data.pointTransactions || []).map((tx: any) => (
                     <tr key={tx.id} className="border-b last:border-0 hover:bg-gray-50">
                       <td className="px-4 py-3 whitespace-nowrap text-gray-500">
                         {format(new Date(tx.created_at), 'MMM dd, yyyy')}

@@ -14,7 +14,6 @@ import {
   X,
   Users
 } from 'lucide-react';
-import { Button } from '@/components/ui/button';
 import { toast } from 'sonner';
 
 type AppLayoutProps = {
@@ -85,116 +84,148 @@ export default function AppLayout({ children, role, userName }: AppLayoutProps) 
   const navItems = getNavItems();
 
   return (
-    <div className="min-h-screen bg-[#F5F6F8] flex">
+    <div className="min-h-screen bg-brand-light flex p-0 sm:p-4 md:p-6 lg:p-8 justify-center">
       {/* Mobile sidebar backdrop */}
       {sidebarOpen && (
         <div 
-          className="fixed inset-0 z-40 bg-gray-900/50 lg:hidden"
+          className="fixed inset-0 z-40 bg-gray-900/40 backdrop-blur-sm lg:hidden"
           onClick={() => setSidebarOpen(false)}
         />
       )}
 
-      {/* Sidebar */}
-      <aside className={`
-        fixed inset-y-0 left-0 z-50 bg-[#0B2545] text-white flex flex-col transition-all duration-300 ease-in-out
-        lg:static
-        ${sidebarOpen ? 'translate-x-0 w-64' : '-translate-x-full lg:translate-x-0'}
-        ${isDesktopSidebarOpen ? 'lg:w-64' : 'lg:w-20'}
-      `}>
-        <div className={`h-16 flex items-center border-b border-white/10 shrink-0 ${isDesktopSidebarOpen ? 'px-6' : 'px-0 justify-center lg:px-0 lg:justify-center px-6'}`}>
-          {isDesktopSidebarOpen ? (
-            <span className="text-xl font-bold tracking-tight text-white flex items-center gap-2">
-              <span className="text-[#3B5BFF]">AirNav</span> Hub
-            </span>
-          ) : (
-            <span className="text-xl font-bold tracking-tight text-[#3B5BFF] hidden lg:block">AN</span>
-          )}
-          <button 
-            className="ml-auto lg:hidden text-gray-400 hover:text-white"
-            onClick={() => setSidebarOpen(false)}
-          >
-            <X size={20} />
-          </button>
-        </div>
-
-        <nav className="flex-1 overflow-y-auto py-4 px-3 space-y-1">
-          {navItems.map((item) => {
-            const isActive = pathname === item.href || pathname.startsWith(`${item.href}/`);
-            return (
-              <Link 
-                key={item.name} 
-                href={item.href}
-                title={!isDesktopSidebarOpen ? item.name : ''}
-                className={`
-                  flex items-center gap-3 py-2.5 rounded-lg transition-colors font-medium
-                  ${isDesktopSidebarOpen ? 'px-3 text-sm' : 'justify-center lg:justify-center px-3 text-sm'}
-                  ${isActive 
-                    ? 'bg-[#3B5BFF] text-white' 
-                    : 'text-gray-300 hover:bg-white/10 hover:text-white'
-                  }
-                `}
-              >
-                <item.icon size={20} className={isActive ? 'text-white shrink-0' : 'text-gray-400 shrink-0'} />
-                <span className={`${isDesktopSidebarOpen ? 'block' : 'lg:hidden block'}`}>{item.name}</span>
-              </Link>
-            );
-          })}
-        </nav>
-
-        <div className={`p-4 border-t border-white/10 ${!isDesktopSidebarOpen ? 'lg:px-2' : ''}`}>
-          <div className={`flex items-center gap-3 rounded-lg bg-white/5 mb-3 ${isDesktopSidebarOpen ? 'px-3 py-3' : 'justify-center lg:justify-center p-2 lg:bg-transparent lg:mb-2 px-3 py-3'}`}>
-            <div className="w-8 h-8 shrink-0 rounded-full bg-[#3B5BFF] flex items-center justify-center font-bold text-sm">
-              {userName.charAt(0)}
-            </div>
-            <div className={`flex-1 min-w-0 ${isDesktopSidebarOpen ? 'block' : 'lg:hidden block'}`}>
-              <p className="text-sm font-medium truncate">{userName}</p>
-              <p className="text-xs text-gray-400 capitalize">{role}</p>
-            </div>
-          </div>
-          <button 
-            onClick={handleLogout}
-            title={!isDesktopSidebarOpen ? 'Logout' : ''}
-            className={`flex items-center gap-3 py-2.5 rounded-lg w-full font-medium text-red-400 hover:bg-white/5 transition-colors ${isDesktopSidebarOpen ? 'px-3 text-sm' : 'justify-center lg:justify-center px-3 text-sm'}`}
-          >
-            <LogOut size={20} className="shrink-0" />
-            <span className={`${isDesktopSidebarOpen ? 'block' : 'lg:hidden block'}`}>Logout</span>
-          </button>
-        </div>
-      </aside>
-
-      {/* Main Content */}
-      <div className="flex-1 flex flex-col min-w-0 overflow-hidden bg-slate-50/50">
-        {/* Topbar */}
-        <header className="h-16 bg-white/80 backdrop-blur-md border-b border-gray-100 flex items-center px-4 sm:px-6 shrink-0 z-30 sticky top-0 transition-all duration-300">
-          <div className="flex items-center gap-4">
+      {/* Main Container - Wraps Sidebar and Content to mimic the reference dashboard image */}
+      <div className="w-full max-w-[1500px] bg-background lg:rounded-3xl shadow-soft-lg flex overflow-hidden relative">
+        
+        {/* Sidebar */}
+        <aside className={`
+          fixed inset-y-0 left-0 z-50 bg-brand-blue text-white flex flex-col transition-all duration-300 ease-in-out
+          lg:static lg:rounded-l-3xl lg:translate-x-0
+          ${sidebarOpen ? 'translate-x-0 w-[280px]' : '-translate-x-full'}
+          ${isDesktopSidebarOpen ? 'lg:w-[280px]' : 'lg:w-[90px]'}
+        `}>
+          <div className="h-24 flex items-center justify-between px-8 shrink-0">
+            {isDesktopSidebarOpen ? (
+              <span className="text-2xl font-bold tracking-tight text-white flex items-center gap-2">
+                AirNav<span className="text-yellow-400 font-extrabold text-3xl">.</span>
+              </span>
+            ) : (
+              <span className="text-2xl font-bold tracking-tight text-white mx-auto">
+                AN<span className="text-yellow-400 font-extrabold text-3xl">.</span>
+              </span>
+            )}
             <button 
-              className="lg:hidden text-gray-500 hover:text-[#0B2545] transition-colors"
-              onClick={() => setSidebarOpen(true)}
+              className="lg:hidden text-white/70 hover:text-white"
+              onClick={() => setSidebarOpen(false)}
             >
-              <Menu size={24} />
-            </button>
-            <button 
-              className="hidden lg:flex text-gray-500 hover:text-[#0B2545] transition-colors"
-              onClick={() => setIsDesktopSidebarOpen(!isDesktopSidebarOpen)}
-            >
-              <Menu size={24} />
+              <X size={24} />
             </button>
           </div>
+
+          <nav className="flex-1 overflow-y-auto py-8 px-6 space-y-2 flex flex-col relative z-20">
+            {navItems.map((item) => {
+              const isActive = pathname === item.href || pathname.startsWith(`${item.href}/`);
+              
+              if (!isDesktopSidebarOpen) {
+                return (
+                  <Link
+                    key={item.name}
+                    href={item.href}
+                    title={item.name}
+                    className={`flex items-center justify-center py-3 rounded-2xl transition-all ${
+                      isActive ? 'bg-white text-brand-blue shadow-md' : 'text-white/70 hover:bg-white/10 hover:text-white'
+                    }`}
+                  >
+                    <item.icon size={22} />
+                  </Link>
+                );
+              }
+
+              return (
+                <Link 
+                  key={item.name} 
+                  href={item.href}
+                  className={`
+                    flex items-center gap-4 py-3.5 px-4 font-semibold text-[15px] transition-all duration-300 group relative
+                    ${isActive 
+                      ? 'active-menu-overlap' // Custom utility from globals.css
+                      : 'text-white/70 hover:text-white rounded-2xl hover:bg-white/10'
+                    }
+                  `}
+                >
+                  <item.icon size={20} className={isActive ? 'text-brand-blue shrink-0' : 'text-white/70 group-hover:text-white shrink-0 transition-colors'} />
+                  <span className="truncate">{item.name}</span>
+                </Link>
+              );
+            })}
+          </nav>
+
+          <div className="p-6 mt-auto">
+            <div className={`flex items-center gap-3 bg-white/10 rounded-2xl p-3 mb-4 backdrop-blur-md border border-white/5 ${!isDesktopSidebarOpen ? 'justify-center' : ''}`}>
+              <div className="w-10 h-10 shrink-0 rounded-full bg-gradient-to-tr from-yellow-400 via-pink-500 to-purple-500 flex items-center justify-center font-bold text-white shadow-md">
+                {userName.charAt(0)}
+              </div>
+              {isDesktopSidebarOpen && (
+                <div className="flex-1 min-w-0">
+                  <p className="text-sm font-bold truncate text-white">{userName}</p>
+                  <p className="text-xs text-white/70 capitalize font-medium">{role}</p>
+                </div>
+              )}
+            </div>
+            
+            <button 
+              onClick={handleLogout}
+              title={!isDesktopSidebarOpen ? 'Logout' : ''}
+              className={`flex items-center gap-3 py-3 w-full font-semibold text-white/70 hover:text-white hover:bg-white/10 rounded-2xl transition-all ${!isDesktopSidebarOpen ? 'justify-center' : 'px-4'}`}
+            >
+              <LogOut size={20} className="shrink-0" />
+              {isDesktopSidebarOpen && <span>Logout</span>}
+            </button>
+          </div>
+        </aside>
+
+        {/* Right Side - Topbar & Page Content */}
+        <div className="flex-1 flex flex-col min-w-0 bg-background relative z-10 lg:rounded-r-3xl">
           
-          <div className="flex items-center gap-4 ml-auto">
-            <button className="relative p-2 text-gray-400 hover:text-[#0B2545] hover:bg-gray-100 rounded-full transition-colors">
-              <Bell size={20} />
-              <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-red-500 rounded-full border-2 border-white"></span>
-            </button>
-          </div>
-        </header>
+          {/* Topbar */}
+          <header className="h-24 bg-background/80 backdrop-blur-md flex items-center justify-between px-6 sm:px-10 shrink-0 sticky top-0 z-30">
+            <div className="flex items-center gap-4">
+              <button 
+                className="lg:hidden text-gray-500 hover:text-brand-blue bg-gray-100 p-2 rounded-xl transition-colors"
+                onClick={() => setSidebarOpen(true)}
+              >
+                <Menu size={20} />
+              </button>
+              <button 
+                className="hidden lg:flex text-gray-400 hover:text-brand-blue bg-gray-50/50 hover:bg-gray-100 p-2.5 rounded-xl transition-all"
+                onClick={() => setIsDesktopSidebarOpen(!isDesktopSidebarOpen)}
+              >
+                <Menu size={22} />
+              </button>
+              
+              <div className="hidden md:block">
+                <h2 className="text-lg font-bold text-brand-dark">AirNav Content Hub</h2>
+                <p className="text-sm text-gray-500 font-medium">Digitalization Portal</p>
+              </div>
+            </div>
+            
+            <div className="flex items-center gap-4">
+              <div className="relative cursor-pointer group">
+                <div className="w-11 h-11 bg-gray-50 border border-gray-100 group-hover:border-gray-200 rounded-full flex items-center justify-center transition-colors">
+                  <Bell size={20} className="text-gray-500 group-hover:text-brand-blue transition-colors" />
+                </div>
+                <span className="absolute top-0 right-0 w-3 h-3 bg-red-500 rounded-full border-2 border-white animate-pulse"></span>
+              </div>
+            </div>
+          </header>
 
-        {/* Page Content */}
-        <main className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8">
-          <div className="max-w-7xl mx-auto">
-            {children}
-          </div>
-        </main>
+          {/* Page Content */}
+          <main className="flex-1 overflow-y-auto px-4 sm:px-10 pb-10 custom-scrollbar">
+            <div className="max-w-[1200px] mx-auto animate-fade-in-up">
+              {children}
+            </div>
+          </main>
+        </div>
+
       </div>
     </div>
   );

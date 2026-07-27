@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Clock, CheckCircle2, XCircle } from 'lucide-react';
+import { Clock, CheckCircle, XCircle } from 'lucide-react';
 import { format } from 'date-fns';
 
 export default function AllContentPage() {
@@ -24,7 +24,7 @@ export default function AllContentPage() {
       case 'REJECTED':
         return <Badge className="bg-red-100 text-red-800 hover:bg-red-200 border-0"><XCircle className="w-3 h-3 mr-1"/> Rejected</Badge>;
       case 'PUBLISHED':
-        return <Badge className="bg-green-100 text-green-800 hover:bg-green-200 border-0"><CheckCircle2 className="w-3 h-3 mr-1"/> Published</Badge>;
+        return <Badge className="bg-green-100 text-green-800 hover:bg-green-200 border-0"><CheckCircle className="w-3 h-3 mr-1"/> Published</Badge>;
       default:
         return <Badge>{status}</Badge>;
     }

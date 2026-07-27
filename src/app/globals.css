@@ -4,7 +4,7 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
+    --background: 220 33% 98%; /* #f4f6fa */
     --foreground: 222.2 84% 4.9%;
 
     --card: 0 0% 100%;
@@ -13,7 +13,8 @@
     --popover: 0 0% 100%;
     --popover-foreground: 222.2 84% 4.9%;
 
-    --primary: 221.2 83.2% 53.3%;
+    /* Vibrant Blue from reference */
+    --primary: 221 100% 50%; /* #0055ff */
     --primary-foreground: 210 40% 98%;
 
     --secondary: 210 40% 96.1%;
@@ -30,9 +31,9 @@
 
     --border: 214.3 31.8% 91.4%;
     --input: 214.3 31.8% 91.4%;
-    --ring: 221.2 83.2% 53.3%;
+    --ring: 221 100% 50%;
 
-    --radius: 0.5rem;
+    --radius: 1rem; /* More rounded overall */
   }
 
   .dark {
@@ -45,7 +46,7 @@
     --popover: 222.2 84% 4.9%;
     --popover-foreground: 210 40% 98%;
 
-    --primary: 217.2 91.2% 59.8%;
+    --primary: 221 100% 60%;
     --primary-foreground: 222.2 47.4% 11.2%;
 
     --secondary: 217.2 32.6% 17.5%;
@@ -72,5 +73,47 @@
   }
   body {
     @apply bg-background text-foreground;
+  }
+}
+
+/* Custom utilities for Instagram Vibes & Neatness */
+@layer utilities {
+  .ig-gradient {
+    @apply bg-gradient-to-tr from-[#f09433] via-[#e6683c] to-[#bc1888];
+  }
+  
+  .ig-gradient-text {
+    @apply bg-gradient-to-tr from-[#f09433] via-[#e6683c] to-[#bc1888] bg-clip-text text-transparent;
+  }
+
+  /* The sidebar overlap curve effect */
+  .active-menu-overlap {
+    @apply relative bg-background text-primary rounded-l-full rounded-r-none pl-6 pr-12 -mr-6 py-3 shadow-[0_4px_12px_rgba(0,0,0,0.1)];
+  }
+
+  .active-menu-overlap::before {
+    content: '';
+    position: absolute;
+    top: -20px;
+    right: 0;
+    width: 20px;
+    height: 20px;
+    background-color: transparent;
+    border-bottom-right-radius: 20px;
+    box-shadow: 10px 10px 0 10px hsl(var(--background));
+    z-index: 10;
+  }
+
+  .active-menu-overlap::after {
+    content: '';
+    position: absolute;
+    bottom: -20px;
+    right: 0;
+    width: 20px;
+    height: 20px;
+    background-color: transparent;
+    border-top-right-radius: 20px;
+    box-shadow: 10px -10px 0 10px hsl(var(--background));
+    z-index: 10;
   }
 }

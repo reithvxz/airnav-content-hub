@@ -8,7 +8,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { toast } from 'sonner';
 import { format } from 'date-fns';
-import { CheckCircle2, XCircle } from 'lucide-react';
+import { CheckCircle, XCircle } from 'lucide-react';
 
 export default function ReviewQueuePage() {
   const [submissions, setSubmissions] = useState<any[]>([]);
@@ -148,7 +148,7 @@ export default function ReviewQueuePage() {
                       className="bg-green-600 hover:bg-green-700 text-white flex-1"
                       onClick={() => handleAction(sub.id, 'approve')}
                     >
-                      <CheckCircle2 className="w-4 h-4 mr-2" /> Approve & Forward
+                      <CheckCircle className="w-4 h-4 mr-2" /> Approve & Forward
                     </Button>
                   </div>
                 </div>
